@@ -1,0 +1,10 @@
+[
+  { "id": 1, "nombre": "Galápagos Aventura S.A.", "ruc": "0991234567001", "tipo": "Agencia de viajes", "ciudad": "Galápagos", "telefono": "0998765432", "email": "info@galapagosaventura.ec", "sitioWeb": "https://www.galapagosaventura.ec", "fechaRegistro": "2022-03-14", "activa": true },
+  { "id": 2, "nombre": "Hostal Mirador del Pacífico", "ruc": "0992345678001", "tipo": "Hotel / Hostal", "ciudad": "Montañita", "telefono": "042901234", "email": "reservas@miradorpacifico.ec", "sitioWeb": "", "fechaRegistro": "2021-11-02", "activa": true },
+  { "id": 3, "nombre": "Andes Tours Cía. Ltda.", "ruc": "1791234567001", "tipo": "Operador de actividades", "ciudad": "Baños", "telefono": "0987654321", "email": "contacto@andestours.ec", "sitioWeb": "https://www.andestours.ec", "fechaRegistro": "2020-07-21", "activa": true },
+  { "id": 4, "nombre": "TransAndina Turismo", "ruc": "1792345678001", "tipo": "Operador de transporte", "ciudad": "Quito", "telefono": "022345678", "email": "ventas@transandina.ec", "sitioWeb": "https://www.transandina.ec", "fechaRegistro": "2019-05-30", "activa": true },
+  { "id": 5, "nombre": "Cuenca Colonial Guías", "ruc": "0191234567001", "tipo": "Guía independiente", "ciudad": "Cuenca", "telefono": "0991122334", "email": "guias@cuencacolonial.ec", "sitioWeb": "", "fechaRegistro": "2023-01-10", "activa": true },
+  { "id": 6, "nombre": "Bosque Nublado Lodge", "ruc": "1793456789001", "tipo": "Hotel / Hostal", "ciudad": "Mindo", "telefono": "0985566778", "email": "hola@bosquenublado.ec", "sitioWeb": "https://www.bosquenublado.ec", "fechaRegistro": "2022-09-05", "activa": true },
+  { "id": 7, "nombre": "Malecón Experiencias", "ruc": "0993456789001", "tipo": "Agencia de viajes", "ciudad": "Guayaquil", "telefono": "042567890", "email": "tours@malecon-experiencias.ec", "sitioWeb": "", "fechaRegistro": "2023-06-18", "activa": true },
+  { "id": 8, "nombre": "Chimborazo Trek", "ruc": "0691234567001", "tipo": "Operador de actividades", "ciudad": "Riobamba", "telefono": "0974433221", "email": "trek@chimborazotrek.ec", "sitioWeb": "", "fechaRegistro": "2021-02-25", "activa": false }
+]

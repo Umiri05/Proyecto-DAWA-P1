@@ -1,0 +1,28 @@
+<mat-toolbar class="barra">
+  <a routerLink="/catalogo" class="marca">
+    <mat-icon>explore</mat-icon>
+    <span>Ruta Ecuador</span>
+  </a>
+  <nav class="menu" aria-label="Navegación principal">
+    <a mat-button routerLink="/catalogo" routerLinkActive="activo"><mat-icon>travel_explore</mat-icon> Catálogo</a>
+    <a mat-button routerLink="/presupuesto" routerLinkActive="activo">
+      <mat-icon [matBadge]="presupuesto.cantidad()" [matBadgeHidden]="presupuesto.cantidad() === 0" matBadgeSize="small">request_quote</mat-icon>
+      Presupuesto
+    </a>
+    <span class="separador"></span>
+    <a mat-button routerLink="/empresas" routerLinkActive="activo"><mat-icon>storefront</mat-icon> Empresas</a>
+    <a mat-button routerLink="/servicios" routerLinkActive="activo"><mat-icon>hiking</mat-icon> Servicios</a>
+    <a mat-button routerLink="/reservas" routerLinkActive="activo"><mat-icon>event_available</mat-icon> Reservas</a>
+    <a mat-button routerLink="/resenas" routerLinkActive="activo"><mat-icon>reviews</mat-icon> Reseñas</a>
+  </nav>
+</mat-toolbar>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="pie">
+  <strong>Catálogo de Servicios Turísticos · Grupo 4</strong>
+  <span>Universidad de Guayaquil · Proyecto 1er Parcial</span>
+  <small>{{ integrantes.join(' · ') }}</small>
+</footer>

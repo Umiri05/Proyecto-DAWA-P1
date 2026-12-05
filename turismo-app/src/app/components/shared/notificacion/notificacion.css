@@ -1,0 +1,3 @@
+.contenido { display: flex; align-items: center; gap: 12px; color: #fff; min-width: 240px; }
+.mensaje { flex: 1; font-size: 0.95rem; line-height: 1.3; }
+button { color: #fff; }

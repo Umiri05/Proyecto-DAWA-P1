@@ -1,0 +1,53 @@
+<section class="pagina">
+  <header class="encabezado">
+    <div>
+      <h1>Mi presupuesto</h1>
+      <p>Valor referencial de los servicios que elegiste. El precio final lo confirma cada empresa.</p>
+    </div>
+    <a mat-stroked-button routerLink="/catalogo"><mat-icon>travel_explore</mat-icon> Seguir explorando</a>
+  </header>
+
+  @if (presupuesto.items().length) {
+    <div class="layout">
+      <div class="lineas">
+        @for (item of presupuesto.items(); track item.servicioId) {
+          <mat-card appearance="outlined" class="linea">
+            <div class="info">
+              <h3>{{ item.nombre }}</h3>
+              <p>{{ item.tipo }} · {{ item.empresaNombre }}</p>
+              <small>{{ item.precio | currency: 'USD' }} por persona</small>
+            </div>
+            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="personas">
+              <mat-label>Personas</mat-label>
+              <input matInput type="number" min="1" [max]="item.capacidad" step="1" #p [value]="item.personas"
+                (change)="cambiarPersonas(item, p.value, p)" />
+            </mat-form-field>
+            <strong class="subtotal">{{ item.precio * item.personas | currency: 'USD' }}</strong>
+            <span class="acciones">
+              <button mat-flat-button type="button" (click)="reservar(item)"><mat-icon>event_available</mat-icon> Reservar</button>
+              <button mat-icon-button type="button" aria-label="Quitar del presupuesto" (click)="quitar(item)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </span>
+          </mat-card>
+        }
+      </div>
+
+      <mat-card appearance="outlined" class="resumen">
+        <h2>Resumen</h2>
+        <dl>
+          <div><dt>Subtotal</dt><dd>{{ presupuesto.subtotal() | currency: 'USD' }}</dd></div>
+          <div><dt>IVA ({{ porcentajeIva }}%)</dt><dd>{{ presupuesto.iva() | currency: 'USD' }}</dd></div>
+          <div class="total"><dt>Total referencial</dt><dd>{{ presupuesto.total() | currency: 'USD' }}</dd></div>
+        </dl>
+        <button mat-stroked-button type="button" (click)="vaciar()"><mat-icon>remove_shopping_cart</mat-icon> Vaciar presupuesto</button>
+      </mat-card>
+    </div>
+  } @else {
+    <div class="estado-vacio">
+      <mat-icon>request_quote</mat-icon>
+      <p>Aún no has agregado servicios a tu presupuesto.</p>
+      <a mat-flat-button routerLink="/catalogo">Explorar el catálogo</a>
+    </div>
+  }
+</section>

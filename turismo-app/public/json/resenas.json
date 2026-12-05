@@ -1,0 +1,11 @@
+[
+  { "id": 1, "servicioId": 1, "autor": "Andrea Salazar", "calificacion": 5, "comentario": "Experiencia inolvidable, vimos pingüinos y tortugas muy de cerca. El guía fue muy atento.", "fecha": "2026-10-12", "recomienda": true },
+  { "id": 2, "servicioId": 1, "autor": "Pablo Reyes", "calificacion": 4, "comentario": "Muy buen recorrido, aunque el mar estaba algo movido. Recomendado llevar pastilla para el mareo.", "fecha": "2026-09-28", "recomienda": true },
+  { "id": 3, "servicioId": 3, "autor": "Daniela Ortiz", "calificacion": 5, "comentario": "Adrenalina pura y mucha seguridad. El equipo es excelente y las fotos quedaron geniales.", "fecha": "2026-11-03", "recomienda": true },
+  { "id": 4, "servicioId": 2, "autor": "Esteban Vera", "calificacion": 4, "comentario": "Habitación limpia y con vista espectacular. El ruido nocturno de la playa es parte del ambiente.", "fecha": "2026-08-19", "recomienda": true },
+  { "id": 5, "servicioId": 5, "autor": "Karina Lozano", "calificacion": 3, "comentario": "Puntual y cómodo, pero el conductor no hablaba inglés como se ofrecía en la descripción.", "fecha": "2026-07-30", "recomienda": false },
+  { "id": 6, "servicioId": 6, "autor": "Mateo Quispe", "calificacion": 5, "comentario": "La guía conocía la historia de cada rincón. Imperdible visitar el taller de sombreros.", "fecha": "2026-10-21", "recomienda": true },
+  { "id": 7, "servicioId": 7, "autor": "Valeria Campoverde", "calificacion": 5, "comentario": "La cabaña es preciosa y el desayuno delicioso. Vimos más de veinte especies de aves.", "fecha": "2026-11-08", "recomienda": true },
+  { "id": 8, "servicioId": 9, "autor": "Ricardo Naranjo", "calificacion": 4, "comentario": "Buen recorrido para conocer Guayaquil en una tarde. El encebollado estaba riquísimo.", "fecha": "2026-09-14", "recomienda": true },
+  { "id": 9, "servicioId": 4, "autor": "Sofía Cedeño", "calificacion": 4, "comentario": "Paisajes hermosos y bicicletas en buen estado. Falta un poco más de hidratación en la ruta.", "fecha": "2026-10-02", "recomienda": true }
+]

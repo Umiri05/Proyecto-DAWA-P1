@@ -1,0 +1,6 @@
+[
+  { "id": 1, "servicioId": 1, "cliente": "María Fernanda Torres", "email": "mfernanda.torres@correo.com", "telefono": "0991234567", "fecha": "2027-01-15", "personas": 4, "total": 340, "estado": "Confirmada", "notas": "Dos de los viajeros son menores de edad.", "aceptaCondiciones": true },
+  { "id": 2, "servicioId": 3, "cliente": "Carlos Andrade", "email": "candrade@correo.com", "telefono": "0987654321", "fecha": "2027-02-06", "personas": 6, "total": 180, "estado": "Pendiente", "notas": "", "aceptaCondiciones": true },
+  { "id": 3, "servicioId": 7, "cliente": "Lucía Mendoza", "email": "lucia.mendoza@correo.com", "telefono": "0975551234", "fecha": "2027-01-22", "personas": 2, "total": 120, "estado": "Confirmada", "notas": "Llegada después de las 20h00.", "aceptaCondiciones": true },
+  { "id": 4, "servicioId": 9, "cliente": "Jorge Palacios", "email": "jpalacios@correo.com", "telefono": "0968887766", "fecha": "2026-12-20", "personas": 10, "total": 120, "estado": "Cancelada", "notas": "Cancelado por cambio de fechas del grupo.", "aceptaCondiciones": true }
+]

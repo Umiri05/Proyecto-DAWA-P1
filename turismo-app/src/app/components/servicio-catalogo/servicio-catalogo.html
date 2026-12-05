@@ -1,0 +1,74 @@
+<section class="hero">
+  <div class="hero-contenido">
+    <h1>Descubre y arma tu viaje por Ecuador</h1>
+    <p>Explora excursiones, guías, transporte, alojamiento y actividades; agrega lo que te guste y obtén un presupuesto referencial.</p>
+  </div>
+</section>
+
+<section class="pagina">
+  <div class="filtros">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="f-texto">
+      <mat-label>Buscar servicio</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput #q [value]="texto()" (input)="texto.set(q.value)" placeholder="Rafting, hotel, Cuenca..." />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Tipo</mat-label>
+      <mat-select [value]="tipo()" (selectionChange)="tipo.set($event.value)">
+        <mat-option value="">Todos</mat-option>
+        @for (t of tipos; track t) {
+          <mat-option [value]="t">{{ t }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Ciudad</mat-label>
+      <mat-select [value]="ciudad()" (selectionChange)="ciudad.set($event.value)">
+        <mat-option value="">Todas</mat-option>
+        @for (c of ciudades; track c) {
+          <mat-option [value]="c">{{ c }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Ordenar por</mat-label>
+      <mat-select [value]="orden()" (selectionChange)="orden.set($event.value)">
+        <mat-option value="valoracion">Mejor calificados</mat-option>
+        <mat-option value="precio-asc">Precio: menor a mayor</mat-option>
+        <mat-option value="precio-desc">Precio: mayor a menor</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-button type="button" (click)="limpiar()"><mat-icon>filter_alt_off</mat-icon> Limpiar</button>
+  </div>
+
+  @if (cargando()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (errorCarga()) {
+    <div class="banner-error">
+      <mat-icon>error</mat-icon><span>{{ errorCarga() }}</span>
+      <button mat-button type="button" (click)="cargar()">Reintentar</button>
+    </div>
+  }
+
+  @if (!cargando() && !errorCarga()) {
+    <p class="resumen">{{ filtrados().length }} servicio(s) encontrado(s)</p>
+    @if (filtrados().length) {
+      <div class="grilla">
+        @for (s of filtrados(); track s.id) {
+          <app-card-servicio [servicio]="s" (agregar)="agregar($event)" (verResenas)="verResenas($event)" />
+        }
+      </div>
+    } @else {
+      <div class="estado-vacio">
+        <mat-icon>search_off</mat-icon>
+        <p>No hay servicios que coincidan con tu búsqueda.</p>
+        <button mat-stroked-button type="button" (click)="limpiar()">Quitar filtros</button>
+      </div>
+    }
+  }
+</section>

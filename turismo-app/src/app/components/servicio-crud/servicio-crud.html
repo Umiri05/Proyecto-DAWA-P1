@@ -1,0 +1,116 @@
+<section class="pagina">
+  <header class="encabezado">
+    <div>
+      <h1>Servicios turísticos</h1>
+      <p>Excursiones, guías, transporte, alojamiento y actividades que se muestran en el catálogo.</p>
+    </div>
+    <button mat-flat-button type="button" (click)="nuevo()"><mat-icon>add</mat-icon> Nuevo servicio</button>
+  </header>
+
+  @if (mostrarFormulario()) {
+    <mat-card appearance="outlined" class="formulario">
+      <h2>{{ editandoId() === null ? 'Nuevo servicio' : 'Editar servicio' }}</h2>
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <div class="form-grid">
+          <mat-form-field appearance="outline" class="completo">
+            <mat-label>Nombre del servicio</mat-label>
+            <input matInput formControlName="nombre" maxlength="80" />
+            <mat-error>{{ error('nombre') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Tipo de servicio</mat-label>
+            <mat-select formControlName="tipo">
+              @for (t of tipos; track t) {
+                <mat-option [value]="t">{{ t }}</mat-option>
+              }
+            </mat-select>
+            <mat-error>{{ error('tipo') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Empresa</mat-label>
+            <mat-select formControlName="empresaId">
+              @for (e of empresas(); track e.id) {
+                @if (e.activa || e.id === form.controls.empresaId.value) {
+                  <mat-option [value]="e.id">{{ e.nombre }}</mat-option>
+                }
+              }
+            </mat-select>
+            <mat-error>{{ error('empresaId') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Ciudad</mat-label>
+            <mat-select formControlName="ciudad">
+              @for (c of ciudades; track c) {
+                <mat-option [value]="c">{{ c }}</mat-option>
+              }
+            </mat-select>
+            <mat-error>{{ error('ciudad') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Duración</mat-label>
+            <input matInput formControlName="duracion" placeholder="Ej: 4 horas, 1 noche" maxlength="30" />
+            <mat-error>{{ error('duracion') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Precio por persona (USD)</mat-label>
+            <input matInput type="number" formControlName="precio" min="1" step="0.5" />
+            <span matTextPrefix>$&nbsp;</span>
+            <mat-error>{{ error('precio') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Capacidad máxima (personas)</mat-label>
+            <input matInput type="number" formControlName="capacidad" min="1" step="1" />
+            <mat-error>{{ error('capacidad') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="completo">
+            <mat-label>Descripción</mat-label>
+            <textarea matInput rows="3" formControlName="descripcion" maxlength="300"></textarea>
+            <mat-hint align="end">{{ form.controls.descripcion.value.length }} / 300</mat-hint>
+            <mat-error>{{ error('descripcion') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>URL de imagen (opcional)</mat-label>
+            <input matInput formControlName="imagen" placeholder="https://..." />
+            <mat-error>{{ error('imagen') }}</mat-error>
+          </mat-form-field>
+
+          <div class="campo-check">
+            <mat-slide-toggle formControlName="disponible">Disponible para reservas</mat-slide-toggle>
+          </div>
+        </div>
+        <div class="form-acciones">
+          <button mat-button type="button" (click)="cancelar()">Cancelar</button>
+          <button mat-flat-button type="submit">
+            <mat-icon>save</mat-icon> {{ editandoId() === null ? 'Crear servicio' : 'Guardar cambios' }}
+          </button>
+        </div>
+      </form>
+    </mat-card>
+  }
+
+  @if (cargando()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (errorCarga()) {
+    <div class="banner-error">
+      <mat-icon>error</mat-icon><span>{{ errorCarga() }}</span>
+      <button mat-button type="button" (click)="cargar()">Reintentar</button>
+    </div>
+  }
+
+  <app-tabla-datos
+    [columnas]="columnas"
+    [datos]="filas()"
+    placeholderBusqueda="Buscar por nombre, tipo, empresa, ciudad..."
+    (editar)="editar($event)"
+    (eliminar)="eliminar($event)"
+  />
+</section>

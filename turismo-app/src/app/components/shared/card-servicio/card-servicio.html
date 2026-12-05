@@ -1,0 +1,47 @@
+<mat-card appearance="outlined" class="card" [class.compacto]="compacto()">
+  <div class="media">
+    @if (servicio().imagen && !imagenFallida()) {
+      <img [src]="servicio().imagen" [alt]="servicio().nombre" (error)="imagenFallida.set(true)" />
+    } @else {
+      <mat-icon class="icono-tipo">{{ icono() }}</mat-icon>
+    }
+    <span class="etiqueta">{{ servicio().tipo }}</span>
+  </div>
+
+  <mat-card-content>
+    <h3>{{ servicio().nombre }}</h3>
+    <p class="empresa"><mat-icon>storefront</mat-icon> {{ servicio().empresaNombre }}</p>
+    <p class="meta">
+      <span><mat-icon>place</mat-icon> {{ servicio().ciudad }}</span>
+      <span><mat-icon>schedule</mat-icon> {{ servicio().duracion }}</span>
+      <span><mat-icon>group</mat-icon> hasta {{ servicio().capacidad }}</span>
+    </p>
+    @if (!compacto()) {
+      <p class="descripcion">{{ servicio().descripcion }}</p>
+    }
+    <div class="valoracion">
+      <app-estrellas [valor]="servicio().promedio" />
+      <small>
+        @if (servicio().totalResenas) {
+          {{ servicio().promedio }} ({{ servicio().totalResenas }} reseñas)
+        } @else {
+          Sin reseñas aún
+        }
+      </small>
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions class="pie">
+    <span class="precio">{{ servicio().precio | currency: 'USD' : 'symbol' : '1.2-2' }} <small>/ persona</small></span>
+    @if (!compacto()) {
+      <span class="botones">
+        <button mat-button type="button" (click)="verResenas.emit(servicio())">
+          <mat-icon>reviews</mat-icon> Reseñas
+        </button>
+        <button mat-flat-button type="button" (click)="agregar.emit(servicio())">
+          <mat-icon>add_shopping_cart</mat-icon> Agregar
+        </button>
+      </span>
+    }
+  </mat-card-actions>
+</mat-card>

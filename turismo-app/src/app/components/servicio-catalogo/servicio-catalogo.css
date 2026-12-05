@@ -1,0 +1,8 @@
+.hero { background: linear-gradient(120deg, var(--mat-sys-primary), var(--mat-sys-tertiary)); color: var(--mat-sys-on-primary); padding: 40px 16px; }
+.hero-contenido { max-width: 1200px; margin: 0 auto; }
+.hero h1 { margin: 0 0 8px; font: var(--mat-sys-display-small); }
+.hero p { margin: 0; max-width: 640px; opacity: 0.95; }
+.filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+.f-texto { flex: 1 1 260px; }
+.resumen { color: var(--mat-sys-on-surface-variant); margin: 8px 0 16px; }
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }

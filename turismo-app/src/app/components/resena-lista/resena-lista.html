@@ -1,0 +1,65 @@
+<section class="pagina">
+  <a mat-button routerLink="/catalogo" class="volver"><mat-icon>arrow_back</mat-icon> Volver al catálogo</a>
+
+  @if (cargando()) {
+    <mat-progress-bar mode="indeterminate" />
+  } @else if (noEncontrado() || !servicio()) {
+    <div class="estado-vacio">
+      <mat-icon>travel_explore</mat-icon>
+      <p>No encontramos el servicio solicitado.</p>
+      <a mat-flat-button routerLink="/catalogo">Ir al catálogo</a>
+    </div>
+  } @else {
+    <div class="superior">
+      <app-card-servicio [servicio]="servicio()!" [compacto]="true" />
+
+      <mat-card appearance="outlined" class="resumen">
+        <div class="promedio">
+          <span class="nota">{{ servicio()!.promedio || '–' }}</span>
+          <app-estrellas [valor]="servicio()!.promedio" />
+          <small>{{ resenas().length }} reseña(s) · {{ recomendacion() }}% lo recomienda</small>
+        </div>
+        <div class="barras">
+          @for (d of distribucion(); track d.nota) {
+            <div class="barra-fila">
+              <span>{{ d.nota }} <mat-icon>star</mat-icon></span>
+              <div class="pista"><div class="relleno" [style.width.%]="d.porcentaje"></div></div>
+              <span class="cant">{{ d.cantidad }}</span>
+            </div>
+          }
+        </div>
+        <div class="botones">
+          <button mat-flat-button type="button" (click)="escribirResena()"><mat-icon>rate_review</mat-icon> Escribir reseña</button>
+          <button mat-stroked-button type="button" (click)="agregar(servicio()!)"><mat-icon>add_shopping_cart</mat-icon> Agregar al presupuesto</button>
+        </div>
+      </mat-card>
+    </div>
+
+    <h2>Opiniones de viajeros</h2>
+    @if (resenas().length) {
+      <div class="lista">
+        @for (r of resenas(); track r.id) {
+          <mat-card appearance="outlined" class="resena">
+            <div class="avatar">{{ inicial(r.autor) }}</div>
+            <div class="contenido">
+              <div class="cabecera">
+                <strong>{{ r.autor }}</strong>
+                <app-estrellas [valor]="r.calificacion" />
+                <small>{{ r.fecha | date: 'dd/MM/yyyy' }}</small>
+              </div>
+              <p>{{ r.comentario }}</p>
+              @if (r.recomienda) {
+                <small class="recomienda"><mat-icon>thumb_up</mat-icon> Recomienda este servicio</small>
+              }
+            </div>
+          </mat-card>
+        }
+      </div>
+    } @else {
+      <div class="estado-vacio">
+        <mat-icon>rate_review</mat-icon>
+        <p>Este servicio aún no tiene reseñas. ¡Sé el primero en opinar!</p>
+      </div>
+    }
+  }
+</section>

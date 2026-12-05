@@ -1,0 +1,87 @@
+<section class="pagina">
+  <header class="encabezado">
+    <div>
+      <h1>Reseñas y calificaciones</h1>
+      <p>Opiniones de los viajeros que ayudan a decidir mejor su próximo destino.</p>
+    </div>
+    <button mat-flat-button type="button" (click)="nuevo()"><mat-icon>add</mat-icon> Nueva reseña</button>
+  </header>
+
+  @if (mostrarFormulario()) {
+    <mat-card appearance="outlined" class="formulario">
+      <h2>{{ editandoId() === null ? 'Nueva reseña' : 'Editar reseña' }}</h2>
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <div class="form-grid">
+          <mat-form-field appearance="outline" class="completo">
+            <mat-label>Servicio</mat-label>
+            <mat-select formControlName="servicioId">
+              @for (s of servicios(); track s.id) {
+                <mat-option [value]="s.id">{{ s.nombre }} ({{ s.ciudad }})</mat-option>
+              }
+            </mat-select>
+            <mat-error>{{ error('servicioId') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Nombre del autor</mat-label>
+            <input matInput formControlName="autor" maxlength="50" />
+            <mat-error>{{ error('autor') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Calificación</mat-label>
+            <mat-select formControlName="calificacion">
+              @for (c of calificaciones; track c.valor) {
+                <mat-option [value]="c.valor">{{ c.texto }}</mat-option>
+              }
+            </mat-select>
+            <mat-error>{{ error('calificacion') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha de la experiencia</mat-label>
+            <input matInput type="date" formControlName="fecha" [max]="hoy" />
+            <mat-error>{{ error('fecha') }}</mat-error>
+          </mat-form-field>
+
+          <div class="campo-check">
+            <mat-checkbox formControlName="recomienda">Recomiendo este servicio</mat-checkbox>
+          </div>
+
+          <mat-form-field appearance="outline" class="completo">
+            <mat-label>Comentario</mat-label>
+            <textarea matInput rows="3" formControlName="comentario" maxlength="300"></textarea>
+            <mat-hint align="end">{{ form.controls.comentario.value.length }} / 300</mat-hint>
+            <mat-error>{{ error('comentario') }}</mat-error>
+          </mat-form-field>
+        </div>
+        <div class="form-acciones">
+          <button mat-button type="button" (click)="cancelar()">Cancelar</button>
+          <button mat-flat-button type="submit">
+            <mat-icon>save</mat-icon> {{ editandoId() === null ? 'Publicar reseña' : 'Guardar cambios' }}
+          </button>
+        </div>
+      </form>
+    </mat-card>
+  }
+
+  @if (cargando()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (errorCarga()) {
+    <div class="banner-error">
+      <mat-icon>error</mat-icon><span>{{ errorCarga() }}</span>
+      <button mat-button type="button" (click)="cargar()">Reintentar</button>
+    </div>
+  }
+
+  <app-tabla-datos
+    [columnas]="columnas"
+    [datos]="filas()"
+    [permitirVer]="true"
+    placeholderBusqueda="Buscar por servicio, autor, comentario..."
+    (ver)="verDelServicio($event)"
+    (editar)="editar($event)"
+    (eliminar)="eliminar($event)"
+  />
+</section>

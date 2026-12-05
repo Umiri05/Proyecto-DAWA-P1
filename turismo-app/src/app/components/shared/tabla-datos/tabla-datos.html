@@ -1,0 +1,71 @@
+<div class="barra">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="buscador">
+    <mat-label>Buscar</mat-label>
+    <mat-icon matPrefix>search</mat-icon>
+    <input matInput #q [placeholder]="placeholderBusqueda()" (input)="filtrar(q.value)" />
+  </mat-form-field>
+  <span class="contador">{{ dataSource.filteredData.length }} registro(s)</span>
+</div>
+
+<div class="contenedor">
+  <table mat-table [dataSource]="dataSource" matSort>
+    @for (col of columnas(); track col.campo) {
+      <ng-container [matColumnDef]="col.campo">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ col.titulo }}</th>
+        <td mat-cell *matCellDef="let fila">
+          @switch (col.tipo) {
+            @case ('moneda') {
+              {{ fila[col.campo] | currency: 'USD' : 'symbol' : '1.2-2' }}
+            }
+            @case ('fecha') {
+              {{ fila[col.campo] | date: 'dd/MM/yyyy' }}
+            }
+            @case ('booleano') {
+              <mat-icon [class.si]="fila[col.campo]" [class.no]="!fila[col.campo]">
+                {{ fila[col.campo] ? 'check_circle' : 'cancel' }}
+              </mat-icon>
+            }
+            @case ('estrellas') {
+              <app-estrellas [valor]="fila[col.campo]" />
+            }
+            @case ('estado') {
+              <span class="chip estado-{{ ('' + fila[col.campo]).toLowerCase() }}">{{ fila[col.campo] }}</span>
+            }
+            @default {
+              <span class="texto" [title]="fila[col.campo]">{{ fila[col.campo] }}</span>
+            }
+          }
+        </td>
+      </ng-container>
+    }
+
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef class="col-acciones">Acciones</th>
+      <td mat-cell *matCellDef="let fila" class="col-acciones">
+        @if (permitirVer()) {
+          <button mat-icon-button type="button" matTooltip="Ver" aria-label="Ver" (click)="ver.emit(fila)">
+            <mat-icon>visibility</mat-icon>
+          </button>
+        }
+        @if (permitirEditar()) {
+          <button mat-icon-button type="button" matTooltip="Editar" aria-label="Editar" (click)="editar.emit(fila)">
+            <mat-icon>edit</mat-icon>
+          </button>
+        }
+        @if (permitirEliminar()) {
+          <button mat-icon-button type="button" matTooltip="Eliminar" aria-label="Eliminar" class="eliminar" (click)="eliminar.emit(fila)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        }
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columnasMostradas()"></tr>
+    <tr mat-row *matRowDef="let fila; columns: columnasMostradas()"></tr>
+    <tr class="mat-row" *matNoDataRow>
+      <td class="vacio" [attr.colspan]="columnasMostradas().length">No se encontraron registros.</td>
+    </tr>
+  </table>
+</div>
+
+<mat-paginator [pageSizeOptions]="[5, 10, 25]" [pageSize]="5" showFirstLastButtons aria-label="Paginación de la tabla" />

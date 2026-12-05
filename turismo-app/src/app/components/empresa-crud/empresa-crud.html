@@ -1,0 +1,102 @@
+<section class="pagina">
+  <header class="encabezado">
+    <div>
+      <h1>Empresas turísticas</h1>
+      <p>Registra y administra las empresas que ofrecen servicios en el catálogo.</p>
+    </div>
+    <button mat-flat-button type="button" (click)="nuevo()"><mat-icon>add</mat-icon> Nueva empresa</button>
+  </header>
+
+  @if (mostrarFormulario()) {
+    <mat-card appearance="outlined" class="formulario">
+      <h2>{{ editandoId() === null ? 'Nueva empresa' : 'Editar empresa' }}</h2>
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <div class="form-grid">
+          <mat-form-field appearance="outline" class="completo">
+            <mat-label>Nombre de la empresa</mat-label>
+            <input matInput formControlName="nombre" maxlength="80" />
+            <mat-error>{{ error('nombre') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>RUC</mat-label>
+            <input matInput formControlName="ruc" maxlength="13" inputmode="numeric" placeholder="0991234567001" />
+            <mat-error>{{ error('ruc') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Tipo de empresa</mat-label>
+            <mat-select formControlName="tipo">
+              @for (t of tipos; track t) {
+                <mat-option [value]="t">{{ t }}</mat-option>
+              }
+            </mat-select>
+            <mat-error>{{ error('tipo') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Ciudad</mat-label>
+            <mat-select formControlName="ciudad">
+              @for (c of ciudades; track c) {
+                <mat-option [value]="c">{{ c }}</mat-option>
+              }
+            </mat-select>
+            <mat-error>{{ error('ciudad') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Teléfono</mat-label>
+            <input matInput formControlName="telefono" maxlength="10" inputmode="tel" />
+            <mat-error>{{ error('telefono') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Correo electrónico</mat-label>
+            <input matInput type="email" formControlName="email" />
+            <mat-error>{{ error('email') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Sitio web (opcional)</mat-label>
+            <input matInput formControlName="sitioWeb" placeholder="https://..." />
+            <mat-error>{{ error('sitioWeb') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha de registro</mat-label>
+            <input matInput type="date" formControlName="fechaRegistro" [max]="hoy" />
+            <mat-error>{{ error('fechaRegistro') }}</mat-error>
+          </mat-form-field>
+
+          <div class="campo-check">
+            <mat-slide-toggle formControlName="activa">Empresa activa</mat-slide-toggle>
+          </div>
+        </div>
+        <div class="form-acciones">
+          <button mat-button type="button" (click)="cancelar()">Cancelar</button>
+          <button mat-flat-button type="submit">
+            <mat-icon>save</mat-icon> {{ editandoId() === null ? 'Registrar' : 'Guardar cambios' }}
+          </button>
+        </div>
+      </form>
+    </mat-card>
+  }
+
+  @if (cargando()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (errorCarga()) {
+    <div class="banner-error">
+      <mat-icon>error</mat-icon><span>{{ errorCarga() }}</span>
+      <button mat-button type="button" (click)="cargar()">Reintentar</button>
+    </div>
+  }
+
+  <app-tabla-datos
+    [columnas]="columnas"
+    [datos]="empresas()"
+    placeholderBusqueda="Buscar por nombre, RUC, ciudad..."
+    (editar)="editar($event)"
+    (eliminar)="eliminar($event)"
+  />
+</section>

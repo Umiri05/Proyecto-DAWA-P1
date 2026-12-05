@@ -1,0 +1,113 @@
+<section class="pagina">
+  <header class="encabezado">
+    <div>
+      <h1>Reservas</h1>
+      <p>Registra y da seguimiento a las reservas de los viajeros.</p>
+    </div>
+    <button mat-flat-button type="button" (click)="nuevo()"><mat-icon>add</mat-icon> Nueva reserva</button>
+  </header>
+
+  @if (mostrarFormulario()) {
+    <mat-card appearance="outlined" class="formulario">
+      <h2>{{ editandoId() === null ? 'Nueva reserva' : 'Editar reserva N° ' + editandoId() }}</h2>
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <div class="form-grid">
+          <mat-form-field appearance="outline" class="completo">
+            <mat-label>Servicio</mat-label>
+            <mat-select formControlName="servicioId">
+              @for (s of serviciosDisponibles(); track s.id) {
+                <mat-option [value]="s.id">{{ s.nombre }} — {{ s.precio | currency: 'USD' }} p/p</mat-option>
+              }
+            </mat-select>
+            <mat-error>{{ error('servicioId') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Nombre del cliente</mat-label>
+            <input matInput formControlName="cliente" maxlength="60" />
+            <mat-error>{{ error('cliente') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Correo electrónico</mat-label>
+            <input matInput type="email" formControlName="email" />
+            <mat-error>{{ error('email') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Teléfono</mat-label>
+            <input matInput formControlName="telefono" maxlength="10" inputmode="tel" />
+            <mat-error>{{ error('telefono') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha del servicio</mat-label>
+            <input matInput type="date" formControlName="fecha" />
+            <mat-error>{{ error('fecha') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Número de personas</mat-label>
+            <input matInput type="number" formControlName="personas" min="1" step="1" />
+            <mat-error>{{ error('personas') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Estado</mat-label>
+            <mat-select formControlName="estado">
+              @for (e of estados; track e) {
+                <mat-option [value]="e">{{ e }}</mat-option>
+              }
+            </mat-select>
+            <mat-error>{{ error('estado') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="completo">
+            <mat-label>Notas (opcional)</mat-label>
+            <textarea matInput rows="2" formControlName="notas" maxlength="200"></textarea>
+            <mat-hint align="end">{{ form.controls.notas.value.length }} / 200</mat-hint>
+            <mat-error>{{ error('notas') }}</mat-error>
+          </mat-form-field>
+
+          <div class="completo">
+            <mat-checkbox formControlName="aceptaCondiciones">
+              Acepto las condiciones de reserva y cancelación de la empresa
+            </mat-checkbox>
+            @if (form.controls.aceptaCondiciones.touched && form.controls.aceptaCondiciones.invalid) {
+              <p class="aviso-check">Debes aceptar las condiciones para continuar.</p>
+            }
+          </div>
+
+          <div class="nota-total">
+            <strong>Total estimado: {{ total() | currency: 'USD' }}</strong>
+            <small> (sin IVA, según precio por persona del servicio)</small>
+          </div>
+        </div>
+        <div class="form-acciones">
+          <button mat-button type="button" (click)="cancelar()">Cancelar</button>
+          <button mat-flat-button type="submit">
+            <mat-icon>save</mat-icon> {{ editandoId() === null ? 'Registrar reserva' : 'Guardar cambios' }}
+          </button>
+        </div>
+      </form>
+    </mat-card>
+  }
+
+  @if (cargando()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+  @if (errorCarga()) {
+    <div class="banner-error">
+      <mat-icon>error</mat-icon><span>{{ errorCarga() }}</span>
+      <button mat-button type="button" (click)="cargar()">Reintentar</button>
+    </div>
+  }
+
+  <app-tabla-datos
+    [columnas]="columnas"
+    [datos]="filas()"
+    placeholderBusqueda="Buscar por cliente, servicio, estado..."
+    (editar)="editar($event)"
+    (eliminar)="eliminar($event)"
+  />
+</section>
